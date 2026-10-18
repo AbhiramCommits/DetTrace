@@ -1,0 +1,1635 @@
+{
+  "graph_name": "deep_chain",
+  "nodes": {
+    "0": {
+      "expected_hash": "0x5cb62ab1ac354cdd",
+      "expected_hash_int": 6680574039837461725,
+      "latency_mad_ms": 0.0011874999999999998,
+      "latency_median_ms": 0.007104,
+      "latency_samples_ms": [
+        0.00975,
+        0.004958,
+        0.008667,
+        0.006584,
+        0.020666,
+        0.005708,
+        0.007625,
+        0.007458,
+        0.006125,
+        0.00675
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_src",
+      "node_id": 0,
+      "thread_slot_counts": {
+        "0": 9,
+        "1": 1
+      }
+    },
+    "1": {
+      "expected_hash": "0xea455db56118aeb1",
+      "expected_hash_int": 16881001811867643569,
+      "latency_mad_ms": 0.29079149999999965,
+      "latency_median_ms": 6.8756875,
+      "latency_samples_ms": [
+        7.572334,
+        7.832375,
+        7.823,
+        7.224625,
+        6.636167,
+        6.578792,
+        6.783083,
+        6.591,
+        6.968292,
+        6.748
+      ],
+      "latency_scale_ms": 0.6875687500000001,
+      "name": "a_0",
+      "node_id": 1,
+      "thread_slot_counts": {
+        "0": 9,
+        "1": 1
+      }
+    },
+    "10": {
+      "expected_hash": "0xbffa9f23c3b12afd",
+      "expected_hash_int": 13833544181377739517,
+      "latency_mad_ms": 0.00020899999999999977,
+      "latency_median_ms": 0.0020629999999999997,
+      "latency_samples_ms": [
+        0.000625,
+        0.002625,
+        0.0025,
+        0.002042,
+        0.001875,
+        0.002042,
+        0.00225,
+        0.003125,
+        0.002084,
+        0.001833
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_9",
+      "node_id": 10,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "11": {
+      "expected_hash": "0x544bb0f54489e8cd",
+      "expected_hash_int": 6074143089902610637,
+      "latency_mad_ms": 0.17204200000000025,
+      "latency_median_ms": 6.814875,
+      "latency_samples_ms": [
+        7.432167,
+        7.098875,
+        6.7745,
+        6.85525,
+        7.103458,
+        6.698542,
+        6.619916,
+        6.751625,
+        6.964,
+        6.548375
+      ],
+      "latency_scale_ms": 0.6814875,
+      "name": "a_10",
+      "node_id": 11,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "12": {
+      "expected_hash": "0x5f848cfcbb5cc357",
+      "expected_hash_int": 6882781147632026455,
+      "latency_mad_ms": 0.050750000000000295,
+      "latency_median_ms": 6.622771,
+      "latency_samples_ms": [
+        6.560083,
+        6.632459,
+        6.795834,
+        6.583959,
+        7.94175,
+        6.687125,
+        6.606375,
+        6.554,
+        6.648334,
+        6.613083
+      ],
+      "latency_scale_ms": 0.6622771000000001,
+      "name": "a_11",
+      "node_id": 12,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "13": {
+      "expected_hash": "0xd5b3d6bdb8d6d3e6",
+      "expected_hash_int": 15398887661248107494,
+      "latency_mad_ms": 0.0011045000000000004,
+      "latency_median_ms": 0.0057295,
+      "latency_samples_ms": [
+        0.007042,
+        0.005458,
+        0.005959,
+        0.00475,
+        0.007583,
+        0.010166,
+        0.007125,
+        0.0055,
+        0.005291,
+        0.0045
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_12",
+      "node_id": 13,
+      "thread_slot_counts": {
+        "0": 5,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "14": {
+      "expected_hash": "0x7fc9dc7a9f726804",
+      "expected_hash_int": 9208133332354885636,
+      "latency_mad_ms": 0.0006670000000000001,
+      "latency_median_ms": 0.0038335,
+      "latency_samples_ms": [
+        0.001584,
+        0.00275,
+        0.003625,
+        0.004625,
+        0.004042,
+        0.005666,
+        0.003083,
+        0.004042,
+        0.004417,
+        0.003417
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_13",
+      "node_id": 14,
+      "thread_slot_counts": {
+        "0": 5,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "15": {
+      "expected_hash": "0x8abdbf814ea5a620",
+      "expected_hash_int": 9997357309923534368,
+      "latency_mad_ms": 0.00020800000000000001,
+      "latency_median_ms": 0.0008125000000000001,
+      "latency_samples_ms": [
+        0.002042,
+        0.0005,
+        0.000875,
+        0.000542,
+        0.000875,
+        0.001083,
+        0.000667,
+        0.000708,
+        0.00075,
+        0.002375
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_14",
+      "node_id": 15,
+      "thread_slot_counts": {
+        "0": 5,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "16": {
+      "expected_hash": "0xf917d8049d16a982",
+      "expected_hash_int": 17949052354235378050,
+      "latency_mad_ms": 0.1947090000000009,
+      "latency_median_ms": 6.916624499999999,
+      "latency_samples_ms": [
+        7.081417,
+        6.572584,
+        6.889333,
+        6.687416,
+        7.14125,
+        6.829375,
+        7.02275,
+        6.644833,
+        6.943916,
+        7.217125
+      ],
+      "latency_scale_ms": 0.6916624499999999,
+      "name": "a_15",
+      "node_id": 16,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 3,
+        "3": 3
+      }
+    },
+    "17": {
+      "expected_hash": "0xd4f4fb943615da45",
+      "expected_hash_int": 15345166444339255877,
+      "latency_mad_ms": 0.14072899999999988,
+      "latency_median_ms": 6.7997084999999995,
+      "latency_samples_ms": [
+        7.590625,
+        6.818167,
+        6.817708,
+        6.927625,
+        6.854417,
+        6.781709,
+        6.552292,
+        6.590833,
+        6.646167,
+        6.605209
+      ],
+      "latency_scale_ms": 0.67997085,
+      "name": "a_16",
+      "node_id": 17,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 3,
+        "3": 3
+      }
+    },
+    "18": {
+      "expected_hash": "0xa86aae624a2da8a3",
+      "expected_hash_int": 12135703883077757091,
+      "latency_mad_ms": 0.0005419999999999995,
+      "latency_median_ms": 0.0051045,
+      "latency_samples_ms": [
+        0.00725,
+        0.007042,
+        0.005292,
+        0.004583,
+        0.004667,
+        0.004542,
+        0.004917,
+        0.005459,
+        0.00425,
+        0.011666
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_17",
+      "node_id": 18,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "19": {
+      "expected_hash": "0xc0812ffb69291ac9",
+      "expected_hash_int": 13871421084125436617,
+      "latency_mad_ms": 0.0002919999999999997,
+      "latency_median_ms": 0.0030835,
+      "latency_samples_ms": [
+        0.001667,
+        0.004292,
+        0.003334,
+        0.002791,
+        0.003083,
+        0.00325,
+        0.002792,
+        0.003084,
+        0.002667,
+        0.006125
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_18",
+      "node_id": 19,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "2": {
+      "expected_hash": "0x5d6314513c941455",
+      "expected_hash_int": 6729244607362896981,
+      "latency_mad_ms": 0.21874949999999993,
+      "latency_median_ms": 6.984229,
+      "latency_samples_ms": [
+        6.893666,
+        7.818125,
+        7.046958,
+        7.865208,
+        6.776084,
+        6.9215,
+        6.729167,
+        7.1015,
+        7.239875,
+        6.754875
+      ],
+      "latency_scale_ms": 0.6984229000000001,
+      "name": "a_1",
+      "node_id": 2,
+      "thread_slot_counts": {
+        "0": 9,
+        "1": 1
+      }
+    },
+    "20": {
+      "expected_hash": "0xc0812ffb69291ac9",
+      "expected_hash_int": 13871421084125436617,
+      "latency_mad_ms": 8.399999999999998e-05,
+      "latency_median_ms": 0.0006045,
+      "latency_samples_ms": [
+        0.002458,
+        0.000916,
+        0.000667,
+        0.000542,
+        0.0005,
+        0.000541,
+        0.0005,
+        0.000667,
+        0.000542,
+        0.001125
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_19",
+      "node_id": 20,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "21": {
+      "expected_hash": "0x0f7aa0c85e023dd2",
+      "expected_hash_int": 1115380640158727634,
+      "latency_mad_ms": 0.04118750000000038,
+      "latency_median_ms": 6.7023955,
+      "latency_samples_ms": [
+        7.901125,
+        6.897875,
+        6.697916,
+        6.591375,
+        6.736792,
+        6.654417,
+        6.673125,
+        6.61,
+        6.706875,
+        6.732
+      ],
+      "latency_scale_ms": 0.67023955,
+      "name": "a_20",
+      "node_id": 21,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "22": {
+      "expected_hash": "0xff923f3cbc0ef355",
+      "expected_hash_int": 18415851356357063509,
+      "latency_mad_ms": 0.16724950000000005,
+      "latency_median_ms": 6.8096875,
+      "latency_samples_ms": [
+        7.838917,
+        6.748125,
+        6.953708,
+        7.361083,
+        7.004166,
+        6.619209,
+        6.80425,
+        6.815125,
+        6.546125,
+        6.798417
+      ],
+      "latency_scale_ms": 0.68096875,
+      "name": "a_21",
+      "node_id": 22,
+      "thread_slot_counts": {
+        "0": 4,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "23": {
+      "expected_hash": "0xc0d2f4dc1d05bc13",
+      "expected_hash_int": 13894437026608299027,
+      "latency_mad_ms": 0.0008335,
+      "latency_median_ms": 0.005979,
+      "latency_samples_ms": [
+        0.004875,
+        0.005875,
+        0.007708,
+        0.006875,
+        0.006083,
+        0.005666,
+        0.007042,
+        0.008458,
+        0.005459,
+        0.005208
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_22",
+      "node_id": 23,
+      "thread_slot_counts": {
+        "0": 5,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "24": {
+      "expected_hash": "0x434e3fba06659640",
+      "expected_hash_int": 4849883916928390720,
+      "latency_mad_ms": 0.00012549999999999996,
+      "latency_median_ms": 0.001542,
+      "latency_samples_ms": [
+        0.004666,
+        0.001375,
+        0.001542,
+        0.00175,
+        0.0015,
+        0.001458,
+        0.001459,
+        0.004,
+        0.001542,
+        0.003459
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_23",
+      "node_id": 24,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 1,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "25": {
+      "expected_hash": "0xd8b445c24a85b141",
+      "expected_hash_int": 15615182508776599873,
+      "latency_mad_ms": 0.0002915000000000001,
+      "latency_median_ms": 0.0020210000000000002,
+      "latency_samples_ms": [
+        0.000666,
+        0.002042,
+        0.001042,
+        0.0025,
+        0.002125,
+        0.002,
+        0.001958,
+        0.002416,
+        0.001833,
+        0.003584
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_24",
+      "node_id": 25,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 1,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "26": {
+      "expected_hash": "0x26d7d29c3e413991",
+      "expected_hash_int": 2798937261935245713,
+      "latency_mad_ms": 0.06681250000000016,
+      "latency_median_ms": 6.717563,
+      "latency_samples_ms": [
+        6.841791,
+        6.702459,
+        6.76825,
+        7.635042,
+        6.710792,
+        6.551959,
+        6.793166,
+        6.659541,
+        6.724334,
+        6.590583
+      ],
+      "latency_scale_ms": 0.6717563000000001,
+      "name": "a_25",
+      "node_id": 26,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 1,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "27": {
+      "expected_hash": "0xa480e018733c6a00",
+      "expected_hash_int": 11853720614856321536,
+      "latency_mad_ms": 0.07420800000000005,
+      "latency_median_ms": 6.736958,
+      "latency_samples_ms": [
+        7.266792,
+        6.854083,
+        6.675084,
+        6.733958,
+        6.971208,
+        6.8235,
+        6.702208,
+        6.582375,
+        6.739958,
+        6.713916
+      ],
+      "latency_scale_ms": 0.6736958,
+      "name": "a_26",
+      "node_id": 27,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "28": {
+      "expected_hash": "0xec0e779adf96e5c3",
+      "expected_hash_int": 17009664349684819395,
+      "latency_mad_ms": 0.0026045,
+      "latency_median_ms": 0.006958,
+      "latency_samples_ms": [
+        0.007083,
+        0.00825,
+        0.006833,
+        0.013125,
+        0.004125,
+        0.004125,
+        0.005167,
+        0.004291,
+        0.014334,
+        0.0095
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_27",
+      "node_id": 28,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 3,
+        "2": 3,
+        "3": 2
+      }
+    },
+    "29": {
+      "expected_hash": "0x4cfb22aacc8a2637",
+      "expected_hash_int": 5547065483008288311,
+      "latency_mad_ms": 0.0007500000000000002,
+      "latency_median_ms": 0.004021,
+      "latency_samples_ms": [
+        0.018042,
+        0.010208,
+        0.004167,
+        0.008333,
+        0.014541,
+        0.003334,
+        0.003334,
+        0.003875,
+        0.003417,
+        0.003208
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_src",
+      "node_id": 29,
+      "thread_slot_counts": {
+        "0": 1,
+        "1": 8,
+        "2": 1
+      }
+    },
+    "3": {
+      "expected_hash": "0x2101360ec98a754d",
+      "expected_hash_int": 2378241515367069005,
+      "latency_mad_ms": 0.001104,
+      "latency_median_ms": 0.005917,
+      "latency_samples_ms": [
+        0.007375,
+        0.007833,
+        0.004375,
+        0.007333,
+        0.005125,
+        0.005417,
+        0.005667,
+        0.008166,
+        0.005917,
+        0.005917
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_2",
+      "node_id": 3,
+      "thread_slot_counts": {
+        "0": 8,
+        "1": 1,
+        "3": 1
+      }
+    },
+    "30": {
+      "expected_hash": "0xf4fc7387a8d0b84c",
+      "expected_hash_int": 17653111665875531852,
+      "latency_mad_ms": 0.38852149999999996,
+      "latency_median_ms": 7.0251465,
+      "latency_samples_ms": [
+        7.576083,
+        7.929417,
+        7.801708,
+        7.483084,
+        6.755458,
+        6.57225,
+        6.701,
+        7.098459,
+        6.951834,
+        6.731542
+      ],
+      "latency_scale_ms": 0.70251465,
+      "name": "b_0",
+      "node_id": 30,
+      "thread_slot_counts": {
+        "0": 1,
+        "1": 7,
+        "2": 2
+      }
+    },
+    "31": {
+      "expected_hash": "0xc9d9c268ca6cb6b9",
+      "expected_hash_int": 14544870226898237113,
+      "latency_mad_ms": 0.09370849999999997,
+      "latency_median_ms": 6.7218545,
+      "latency_samples_ms": [
+        6.830375,
+        7.786458,
+        7.050125,
+        7.887708,
+        6.603417,
+        6.68625,
+        6.642958,
+        6.704334,
+        6.739375,
+        6.677833
+      ],
+      "latency_scale_ms": 0.6721854500000001,
+      "name": "b_1",
+      "node_id": 31,
+      "thread_slot_counts": {
+        "0": 1,
+        "1": 7,
+        "2": 2
+      }
+    },
+    "32": {
+      "expected_hash": "0x0acff7f779bf211e",
+      "expected_hash_int": 779113902829936926,
+      "latency_mad_ms": 0.00029200000000000016,
+      "latency_median_ms": 0.007375,
+      "latency_samples_ms": [
+        0.011708,
+        0.007084,
+        0.006125,
+        0.007083,
+        0.010208,
+        0.0075,
+        0.007584,
+        0.005709,
+        0.00725,
+        0.007667
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_2",
+      "node_id": 32,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "2": 1
+      }
+    },
+    "33": {
+      "expected_hash": "0x266129cabd7a885b",
+      "expected_hash_int": 2765537596921251931,
+      "latency_mad_ms": 0.00022899999999999993,
+      "latency_median_ms": 0.0017915000000000001,
+      "latency_samples_ms": [
+        0.003917,
+        0.001833,
+        0.003125,
+        0.001583,
+        0.001709,
+        0.001291,
+        0.002041,
+        0.001417,
+        0.00175,
+        0.001917
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_3",
+      "node_id": 33,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "2": 1
+      }
+    },
+    "34": {
+      "expected_hash": "0x6933acd0f0abe4dc",
+      "expected_hash_int": 7580592611185648860,
+      "latency_mad_ms": 0.00014600000000000008,
+      "latency_median_ms": 0.0020625,
+      "latency_samples_ms": [
+        0.002,
+        0.002084,
+        0.004334,
+        0.00175,
+        0.00325,
+        0.001875,
+        0.002083,
+        0.001958,
+        0.0025,
+        0.002042
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_4",
+      "node_id": 34,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 8
+      }
+    },
+    "35": {
+      "expected_hash": "0xacf5ddce961ccd6b",
+      "expected_hash_int": 12463111423169187179,
+      "latency_mad_ms": 0.17308350000000017,
+      "latency_median_ms": 6.773354,
+      "latency_samples_ms": [
+        7.004542,
+        7.875666,
+        6.939375,
+        6.758791,
+        6.593208,
+        6.547542,
+        6.6645,
+        6.787917,
+        6.969958,
+        6.689833
+      ],
+      "latency_scale_ms": 0.6773354,
+      "name": "b_5",
+      "node_id": 35,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 8
+      }
+    },
+    "36": {
+      "expected_hash": "0x2a3ba6b0460cc7bf",
+      "expected_hash_int": 3043209249238599615,
+      "latency_mad_ms": 0.16552049999999996,
+      "latency_median_ms": 6.7633755,
+      "latency_samples_ms": [
+        7.778916,
+        7.806875,
+        6.548959,
+        6.555,
+        6.587459,
+        6.874542,
+        6.858667,
+        6.9185,
+        6.668084,
+        6.645042
+      ],
+      "latency_scale_ms": 0.6763375500000001,
+      "name": "b_6",
+      "node_id": 36,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "3": 1
+      }
+    },
+    "37": {
+      "expected_hash": "0xbc0289148b59fb44",
+      "expected_hash_int": 13547541350414154564,
+      "latency_mad_ms": 0.0009995000000000004,
+      "latency_median_ms": 0.006562999999999999,
+      "latency_samples_ms": [
+        0.005208,
+        0.006083,
+        0.005833,
+        0.007375,
+        0.005166,
+        0.006959,
+        0.00775,
+        0.011125,
+        0.008,
+        0.006167
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_7",
+      "node_id": 37,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "3": 1
+      }
+    },
+    "38": {
+      "expected_hash": "0x032429659cb2d93b",
+      "expected_hash_int": 226351397672769851,
+      "latency_mad_ms": 0.0004995,
+      "latency_median_ms": 0.0018955,
+      "latency_samples_ms": [
+        0.004291,
+        0.002459,
+        0.001417,
+        0.0025,
+        0.001625,
+        0.001833,
+        0.001375,
+        0.002084,
+        0.001958,
+        0.00125
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_8",
+      "node_id": 38,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "3": 1
+      }
+    },
+    "39": {
+      "expected_hash": "0x60a32150b86b4a74",
+      "expected_hash_int": 6963446079420058228,
+      "latency_mad_ms": 0.00022900000000000004,
+      "latency_median_ms": 0.002333,
+      "latency_samples_ms": [
+        0.000584,
+        0.002,
+        0.002333,
+        0.002875,
+        0.002708,
+        0.002334,
+        0.002208,
+        0.002417,
+        0.002333,
+        0.000792
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_9",
+      "node_id": 39,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "3": 1
+      }
+    },
+    "4": {
+      "expected_hash": "0x53b69fe2b76f7679",
+      "expected_hash_int": 6032184546998318713,
+      "latency_mad_ms": 0.00022899999999999993,
+      "latency_median_ms": 0.0016875000000000002,
+      "latency_samples_ms": [
+        0.004958,
+        0.001542,
+        0.002834,
+        0.001875,
+        0.002875,
+        0.001334,
+        0.001667,
+        0.001417,
+        0.001542,
+        0.001708
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_3",
+      "node_id": 4,
+      "thread_slot_counts": {
+        "0": 8,
+        "1": 1,
+        "3": 1
+      }
+    },
+    "40": {
+      "expected_hash": "0x55f630350e764ce1",
+      "expected_hash_int": 6194191341928729825,
+      "latency_mad_ms": 0.1828755000000002,
+      "latency_median_ms": 6.903625,
+      "latency_samples_ms": [
+        7.524875,
+        7.013083,
+        7.076209,
+        6.845667,
+        7.058083,
+        6.653958,
+        6.710458,
+        6.655625,
+        6.961583,
+        6.546167
+      ],
+      "latency_scale_ms": 0.6903625,
+      "name": "b_10",
+      "node_id": 40,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 7,
+        "3": 1
+      }
+    },
+    "41": {
+      "expected_hash": "0x1d203d1f7fcaa2a4",
+      "expected_hash_int": 2098744631851917988,
+      "latency_mad_ms": 0.1468335000000005,
+      "latency_median_ms": 6.7147085,
+      "latency_samples_ms": [
+        6.806375,
+        6.952375,
+        6.916458,
+        6.665458,
+        7.882625,
+        6.740792,
+        6.550458,
+        6.574,
+        6.56175,
+        6.688625
+      ],
+      "latency_scale_ms": 0.6714708500000001,
+      "name": "b_11",
+      "node_id": 41,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "42": {
+      "expected_hash": "0x3956e124d13843ea",
+      "expected_hash_int": 4131737256404206570,
+      "latency_mad_ms": 0.0003955,
+      "latency_median_ms": 0.004979,
+      "latency_samples_ms": [
+        0.00775,
+        0.0045,
+        0.004667,
+        0.006,
+        0.005708,
+        0.005042,
+        0.004958,
+        0.004833,
+        0.005,
+        0.004042
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_12",
+      "node_id": 42,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "43": {
+      "expected_hash": "0x918e0e1115ab03ae",
+      "expected_hash_int": 10488336048733225902,
+      "latency_mad_ms": 0.00033350000000000003,
+      "latency_median_ms": 0.003333,
+      "latency_samples_ms": [
+        0.001416,
+        0.003375,
+        0.003459,
+        0.003834,
+        0.003041,
+        0.004083,
+        0.003416,
+        0.003291,
+        0.002958,
+        0.001375
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_13",
+      "node_id": 43,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "44": {
+      "expected_hash": "0x3ffba5c365baf097",
+      "expected_hash_int": 4610460902187790487,
+      "latency_mad_ms": 0.00020800000000000007,
+      "latency_median_ms": 0.000729,
+      "latency_samples_ms": [
+        0.00375,
+        0.0005,
+        0.0005,
+        0.000833,
+        0.000791,
+        0.000834,
+        0.000667,
+        0.000417,
+        0.000542,
+        0.002417
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_14",
+      "node_id": 44,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "45": {
+      "expected_hash": "0xb7d949f80c58fcf2",
+      "expected_hash_int": 13247701108594900210,
+      "latency_mad_ms": 0.24954199999999993,
+      "latency_median_ms": 6.8428125,
+      "latency_samples_ms": [
+        7.346792,
+        6.566167,
+        6.595708,
+        6.581709,
+        7.094792,
+        6.830375,
+        6.85525,
+        6.656791,
+        6.95525,
+        7.313625
+      ],
+      "latency_scale_ms": 0.6842812500000001,
+      "name": "b_15",
+      "node_id": 45,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "46": {
+      "expected_hash": "0xd4d6b5d7894218da",
+      "expected_hash_int": 15336645518382209242,
+      "latency_mad_ms": 0.10616650000000005,
+      "latency_median_ms": 6.728417,
+      "latency_samples_ms": [
+        7.590959,
+        6.808167,
+        6.72625,
+        6.823875,
+        6.865875,
+        6.730584,
+        6.582958,
+        6.611542,
+        6.658917,
+        6.566
+      ],
+      "latency_scale_ms": 0.6728417000000001,
+      "name": "b_16",
+      "node_id": 46,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 6,
+        "3": 1
+      }
+    },
+    "47": {
+      "expected_hash": "0xd554f0002feb063c",
+      "expected_hash_int": 15372175311716943420,
+      "latency_mad_ms": 0.0005005000000000001,
+      "latency_median_ms": 0.0052499999999999995,
+      "latency_samples_ms": [
+        0.007375,
+        0.005541,
+        0.004042,
+        0.005792,
+        0.005167,
+        0.004791,
+        0.005333,
+        0.004458,
+        0.004792,
+        0.0215
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_17",
+      "node_id": 47,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "48": {
+      "expected_hash": "0x4fe1dc568138b166",
+      "expected_hash_int": 5756124062849479014,
+      "latency_mad_ms": 0.0004789999999999998,
+      "latency_median_ms": 0.0039795,
+      "latency_samples_ms": [
+        0.001584,
+        0.002458,
+        0.002625,
+        0.004458,
+        0.004084,
+        0.004083,
+        0.003917,
+        0.002792,
+        0.004459,
+        0.004042
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_18",
+      "node_id": 48,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "49": {
+      "expected_hash": "0x4fe1dc568138b166",
+      "expected_hash_int": 5756124062849479014,
+      "latency_mad_ms": 0.00018800000000000002,
+      "latency_median_ms": 0.000688,
+      "latency_samples_ms": [
+        0.002459,
+        0.000583,
+        0.0005,
+        0.000625,
+        0.000709,
+        0.000667,
+        0.001,
+        0.0005,
+        0.001166,
+        0.001
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_19",
+      "node_id": 49,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "5": {
+      "expected_hash": "0x25ec73787d3754de",
+      "expected_hash_int": 2732686035241096414,
+      "latency_mad_ms": 0.00033300000000000007,
+      "latency_median_ms": 0.002125,
+      "latency_samples_ms": [
+        0.001083,
+        0.002375,
+        0.001041,
+        0.002292,
+        0.002292,
+        0.001625,
+        0.002416,
+        0.002708,
+        0.00175,
+        0.001958
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_4",
+      "node_id": 5,
+      "thread_slot_counts": {
+        "0": 8,
+        "1": 1,
+        "3": 1
+      }
+    },
+    "50": {
+      "expected_hash": "0xabdfa13e5acf8059",
+      "expected_hash_int": 12384794789475745881,
+      "latency_mad_ms": 0.05422899999999986,
+      "latency_median_ms": 6.6781875,
+      "latency_samples_ms": [
+        7.8395,
+        6.6475,
+        6.699625,
+        6.848375,
+        6.73175,
+        6.57525,
+        6.692417,
+        6.609,
+        6.663958,
+        6.623292
+      ],
+      "latency_scale_ms": 0.66781875,
+      "name": "b_20",
+      "node_id": 50,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "51": {
+      "expected_hash": "0xe50bb566cb009251",
+      "expected_hash_int": 16504484712526418513,
+      "latency_mad_ms": 0.10214600000000029,
+      "latency_median_ms": 6.7666665,
+      "latency_samples_ms": [
+        7.716167,
+        6.744125,
+        6.735166,
+        7.269375,
+        7.019,
+        6.659041,
+        6.806041,
+        6.67,
+        6.571625,
+        6.789208
+      ],
+      "latency_scale_ms": 0.67666665,
+      "name": "b_21",
+      "node_id": 51,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "52": {
+      "expected_hash": "0x518b6fa23841d57e",
+      "expected_hash_int": 5875912881354167678,
+      "latency_mad_ms": 0.0011874999999999998,
+      "latency_median_ms": 0.006125,
+      "latency_samples_ms": [
+        0.004292,
+        0.005583,
+        0.006,
+        0.009708,
+        0.006917,
+        0.00625,
+        0.008042,
+        0.004541,
+        0.005875,
+        0.007708
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_22",
+      "node_id": 52,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "53": {
+      "expected_hash": "0x30ef075171534ecc",
+      "expected_hash_int": 3526045079629418188,
+      "latency_mad_ms": 0.00020850000000000003,
+      "latency_median_ms": 0.0016255,
+      "latency_samples_ms": [
+        0.003083,
+        0.001709,
+        0.002792,
+        0.001833,
+        0.001542,
+        0.0015,
+        0.0015,
+        0.001416,
+        0.001375,
+        0.002542
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_23",
+      "node_id": 53,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 5,
+        "3": 1
+      }
+    },
+    "54": {
+      "expected_hash": "0x21411288b741cb5e",
+      "expected_hash_int": 2396216855137209182,
+      "latency_mad_ms": 0.0001250000000000001,
+      "latency_median_ms": 0.0021875,
+      "latency_samples_ms": [
+        0.000458,
+        0.002291,
+        0.002292,
+        0.002208,
+        0.002167,
+        0.001792,
+        0.002792,
+        0.000625,
+        0.002291,
+        0.002042
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_24",
+      "node_id": 54,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 5,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "55": {
+      "expected_hash": "0x8f4bda58faacbece",
+      "expected_hash_int": 10325586646374596302,
+      "latency_mad_ms": 0.07572900000000038,
+      "latency_median_ms": 6.7628129999999995,
+      "latency_samples_ms": [
+        6.799167,
+        6.726459,
+        6.825917,
+        7.616959,
+        6.700541,
+        6.547833,
+        6.851167,
+        6.642083,
+        6.721209,
+        6.9145
+      ],
+      "latency_scale_ms": 0.6762813,
+      "name": "b_25",
+      "node_id": 55,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 5,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "56": {
+      "expected_hash": "0x666c8ba8735ea623",
+      "expected_hash_int": 7380427444959749667,
+      "latency_mad_ms": 0.14131249999999973,
+      "latency_median_ms": 6.7660415,
+      "latency_samples_ms": [
+        7.1325,
+        6.893209,
+        6.796125,
+        6.735958,
+        6.884,
+        6.969208,
+        6.610584,
+        6.566042,
+        6.714917,
+        6.603792
+      ],
+      "latency_scale_ms": 0.6766041500000001,
+      "name": "b_26",
+      "node_id": 56,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 5,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "57": {
+      "expected_hash": "0x315f8f6e60dc4f5c",
+      "expected_hash_int": 3557719934880206684,
+      "latency_mad_ms": 0.001,
+      "latency_median_ms": 0.007438,
+      "latency_samples_ms": [
+        0.007542,
+        0.004542,
+        0.004584,
+        0.007917,
+        0.007959,
+        0.007334,
+        0.010125,
+        0.007209,
+        0.008917,
+        0.004542
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "b_27",
+      "node_id": 57,
+      "thread_slot_counts": {
+        "0": 4,
+        "1": 4,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "58": {
+      "expected_hash": "0x96f9f1453eac86e5",
+      "expected_hash_int": 10878991654596675301,
+      "latency_mad_ms": 0.0008545,
+      "latency_median_ms": 0.0030415,
+      "latency_samples_ms": [
+        0.003458,
+        0.004125,
+        0.001792,
+        0.002333,
+        0.002041,
+        0.00425,
+        0.003584,
+        0.002625,
+        0.002334,
+        0.004125
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "cross_0",
+      "node_id": 58,
+      "thread_slot_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 5,
+        "3": 3
+      }
+    },
+    "59": {
+      "expected_hash": "0x182c1555370ddcc8",
+      "expected_hash_int": 1741790611625598152,
+      "latency_mad_ms": 0.0010420000000000002,
+      "latency_median_ms": 0.0044165,
+      "latency_samples_ms": [
+        0.003416,
+        0.005875,
+        0.010167,
+        0.003417,
+        0.004208,
+        0.003333,
+        0.006791,
+        0.0035,
+        0.013417,
+        0.004625
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "cross_1",
+      "node_id": 59,
+      "thread_slot_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 3
+      }
+    },
+    "6": {
+      "expected_hash": "0x9e4da3b85e74861c",
+      "expected_hash_int": 11406953443453339164,
+      "latency_mad_ms": 0.11581249999999965,
+      "latency_median_ms": 6.700833,
+      "latency_samples_ms": [
+        6.692833,
+        7.8675,
+        6.708833,
+        7.463583,
+        6.551167,
+        6.546417,
+        6.664875,
+        6.782792,
+        6.966,
+        6.629208
+      ],
+      "latency_scale_ms": 0.6700833,
+      "name": "a_5",
+      "node_id": 6,
+      "thread_slot_counts": {
+        "0": 6,
+        "1": 1,
+        "2": 1,
+        "3": 2
+      }
+    },
+    "60": {
+      "expected_hash": "0x05696c2b074c90fd",
+      "expected_hash_int": 389961774806110461,
+      "latency_mad_ms": 0.00045799999999999986,
+      "latency_median_ms": 0.003104,
+      "latency_samples_ms": [
+        0.001625,
+        0.002958,
+        0.0025,
+        0.006958,
+        0.002875,
+        0.002792,
+        0.003958,
+        0.003292,
+        0.003958,
+        0.00325
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "cross_2",
+      "node_id": 60,
+      "thread_slot_counts": {
+        "0": 2,
+        "1": 2,
+        "2": 4,
+        "3": 2
+      }
+    },
+    "61": {
+      "expected_hash": "0x8ec60905d84b6116",
+      "expected_hash_int": 10287920319482781974,
+      "latency_mad_ms": 0.00031250000000000006,
+      "latency_median_ms": 0.002896,
+      "latency_samples_ms": [
+        0.005292,
+        0.002917,
+        0.002875,
+        0.007167,
+        0.0025,
+        0.002542,
+        0.002917,
+        0.00275,
+        0.002625,
+        0.003334
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "out_final",
+      "node_id": 61,
+      "thread_slot_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "7": {
+      "expected_hash": "0x96c14c302a5f4495",
+      "expected_hash_int": 10863047545947374741,
+      "latency_mad_ms": 0.10879150000000015,
+      "latency_median_ms": 6.717834,
+      "latency_samples_ms": [
+        7.93775,
+        7.852125,
+        6.553708,
+        6.612667,
+        6.573041,
+        6.83025,
+        6.768959,
+        6.779667,
+        6.650875,
+        6.666709
+      ],
+      "latency_scale_ms": 0.6717834,
+      "name": "a_6",
+      "node_id": 7,
+      "thread_slot_counts": {
+        "0": 6,
+        "1": 1,
+        "2": 1,
+        "3": 2
+      }
+    },
+    "8": {
+      "expected_hash": "0x2973b1a19140d87e",
+      "expected_hash_int": 2986926285361567870,
+      "latency_mad_ms": 0.00033299999999999996,
+      "latency_median_ms": 0.0064165,
+      "latency_samples_ms": [
+        0.006292,
+        0.00675,
+        0.006084,
+        0.007625,
+        0.0065,
+        0.006333,
+        0.004417,
+        0.0135,
+        0.0065,
+        0.005542
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_7",
+      "node_id": 8,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    },
+    "9": {
+      "expected_hash": "0xc5a2a83881b4a8aa",
+      "expected_hash_int": 14241129932346665130,
+      "latency_mad_ms": 0.00022899999999999993,
+      "latency_median_ms": 0.001625,
+      "latency_samples_ms": [
+        0.004666,
+        0.001625,
+        0.001542,
+        0.001458,
+        0.001167,
+        0.001417,
+        0.001875,
+        0.00275,
+        0.001625,
+        0.002583
+      ],
+      "latency_scale_ms": 0.05,
+      "name": "a_8",
+      "node_id": 9,
+      "thread_slot_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 2,
+        "3": 2
+      }
+    }
+  },
+  "threshold": 3.5,
+  "trace_count": 10,
+  "version": 1
+}

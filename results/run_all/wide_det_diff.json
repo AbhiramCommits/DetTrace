@@ -1,0 +1,22 @@
+{
+  "divergent": false,
+  "trace_count": 10,
+  "root_node_id": null,
+  "root_node_name": "",
+  "cause": "Unknown",
+  "cause_slug": "unknown",
+  "thread_slot_differs": false,
+  "seq_differs": false,
+  "inputs_agree": true,
+  "first_divergence_depth": 0,
+  "final_hash_a": "0x0ae6d40e58f7552f",
+  "final_hash_b": "0x0ae6d40e58f7552f",
+  "representative_a": 0,
+  "representative_b": 0,
+  "agreed_ancestor_ids": [],
+  "contaminated_ids": [],
+  "differing_ids": [],
+  "per_node_first_divergence": [],
+  "hash_classes": [{"final_hash": "0x0ae6d40e58f7552f", "count": 10, "runs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}],
+  "evidence": "all runs produced the same final output hash"
+}

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Release
+            build_type: Release
+            cmake_flags: ""
+          - name: TSan
+            build_type: RelWithDebInfo
+            cmake_flags: "-DDETTRACE_TSAN=ON"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake clang-format
+
+      - name: Configure
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            ${{ matrix.cmake_flags }}
+
+      - name: Build
+        run: cmake --build build -j "$(nproc)"
+
+      - name: CTest
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r analysis/requirements.txt pytest
+
+      - name: pytest
+        run: python -m pytest -q analysis/tests
+
+      - name: clang-format check
+        run: |
+          find include src tools tests -name '*.hpp' -o -name '*.cpp' \
+            | xargs clang-format --dry-run --Werror

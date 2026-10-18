@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-10-18T08:05:52.010405+00:00",
+  "generated_at": "2026-10-18T08:14:51.652653+00:00",
   "k_repetitions": 20,
   "threads": 4,
-  "elapsed_seconds": 115.76116561889648,
+  "elapsed_seconds": 86.03898286819458,
   "metrics": {
     "injection_case_count": 24,
     "root_localization_tpr": 1.0,
@@ -92,18 +92,18 @@
     "wide_fanout": {
       "node_count": 40,
       "edge_count": 54,
-      "mean_wall_ms": 104.72921045000001,
-      "min_wall_ms": 98.019458,
-      "max_wall_ms": 117.155583,
+      "mean_wall_ms": 73.175073,
+      "min_wall_ms": 60.369875,
+      "max_wall_ms": 77.492542,
       "mean_trace_bytes": 658482.0,
       "max_trace_bytes": 658482
     },
     "deep_chain": {
       "node_count": 62,
       "edge_count": 68,
-      "mean_wall_ms": 113.64998955000002,
-      "min_wall_ms": 110.439709,
-      "max_wall_ms": 126.502958,
+      "mean_wall_ms": 67.49455215,
+      "min_wall_ms": 65.25925,
+      "max_wall_ms": 68.464708,
       "mean_trace_bytes": 512520.0,
       "max_trace_bytes": 512520
     }
@@ -434,7 +434,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "l5_sum_0",
+      "python_top1": "l4_0",
       "python_flagged_count": 6,
       "runs_needed": 2,
       "trace_count": 20
@@ -542,7 +542,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "l4_2",
+      "python_top1": "l2_0",
       "python_flagged_count": 17,
       "runs_needed": 2,
       "trace_count": 20
@@ -578,7 +578,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "l1_6",
+      "python_top1": "l1_2",
       "python_flagged_count": 17,
       "runs_needed": 2,
       "trace_count": 20
@@ -596,7 +596,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "l2_3",
+      "python_top1": "l4_1",
       "python_flagged_count": 17,
       "runs_needed": 2,
       "trace_count": 20
@@ -704,7 +704,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "out_final",
+      "python_top1": "cross_1",
       "python_flagged_count": 2,
       "runs_needed": 3,
       "trace_count": 20
@@ -722,7 +722,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "cross_2",
+      "python_top1": "out_final",
       "python_flagged_count": 2,
       "runs_needed": 3,
       "trace_count": 20
@@ -776,7 +776,7 @@
       "root_correct": true,
       "cause_correct": true,
       "python_root_flagged": true,
-      "python_top1": "b_0",
+      "python_top1": "b_1",
       "python_flagged_count": 25,
       "runs_needed": 2,
       "trace_count": 20

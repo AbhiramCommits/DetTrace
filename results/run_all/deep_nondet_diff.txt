@@ -1,0 +1,21 @@
+Divergence report
+  run A: final_hash=0x63bffaa280496043
+  run B: final_hash=0xb369cb4cd7b91696
+  root: node 58 "cross_0"
+  cause: UnorderedFloatReduction
+  first divergence depth: 10
+  inputs agree: yes
+  thread_slot differs: yes
+  completion seq differs: yes
+  ancestors that agreed: 20
+  contaminated downstream nodes: 1 [61]
+  differing nodes: 2 [58, 61]
+  per-node first divergence depth:
+    node 58: depth 10 (2 hash classes)
+    node 59: depth 20 (2 hash classes)
+    node 61: depth 30 (3 hash classes)
+  hash classes over 10 runs:
+    0x63a26395d5a90f06: 1 run(s)
+    0x63bffaa280496043: 6 run(s)
+    0xb369cb4cd7b91696: 3 run(s)
+  evidence: same input hashes; >1 input edge; outputs differ only in low mantissa bits (relative difference < 1e-9); 3 hash classes over 10 runs; representative pair shown

@@ -1,0 +1,18 @@
+Divergence report
+  run A: final_hash=0x3bee861cd11df040
+  run B: final_hash=0xa955ac2e9ef454ab
+  root: node 23 "l3_sum_3"
+  cause: UnorderedFloatReduction
+  first divergence depth: 3
+  inputs agree: yes
+  thread_slot differs: yes
+  completion seq differs: yes
+  ancestors that agreed: 8
+  contaminated downstream nodes: 0 []
+  differing nodes: 1 [23]
+  per-node first divergence depth:
+    node 23: depth 3 (2 hash classes)
+  hash classes over 10 runs:
+    0x3bee861cd11df040: 5 run(s)
+    0xa955ac2e9ef454ab: 5 run(s)
+  evidence: same input hashes; >1 input edge; outputs differ only in low mantissa bits (relative difference < 1e-9)

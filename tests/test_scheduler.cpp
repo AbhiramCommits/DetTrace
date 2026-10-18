@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "dettrace/graph.hpp"
+#include "dettrace/inject.hpp"
 #include "dettrace/ops.hpp"
 #include "dettrace/scheduler.hpp"
 #include "dettrace/trace.hpp"
@@ -17,12 +18,14 @@ using dettrace::RunResult;
 using dettrace::Scheduler;
 
 RunResult run_once(const Graph& graph, Mode mode, uint32_t threads, uint64_t seed,
-                   uint64_t run_id = 0) {
+                   uint64_t run_id = 0,
+                   const std::vector<dettrace::InjectionSpec>& injections = {}) {
   RunConfig config;
   config.mode = mode;
   config.threads = threads;
   config.seed = seed;
   config.run_id = run_id;
+  config.injections = injections;
   Scheduler scheduler(graph, config);
   return scheduler.run();
 }
@@ -33,7 +36,7 @@ TEST(SchedulerTest, DeterministicHashesAcrossThreadWidths) {
   const Graph graph = dettrace::build_wide_fanout();
   std::set<uint64_t> hashes;
   for (uint32_t threads : {1u, 2u, 4u, 8u}) {
-    for (uint64_t run = 0; run < 2; ++run) {
+    for (uint64_t run = 0; run < 10; ++run) {
       hashes.insert(run_once(graph, Mode::Deterministic, threads, 42, run).final_output_hash);
     }
   }
@@ -62,6 +65,18 @@ TEST(SchedulerTest, NondeterministicModeProducesMultipleHashClasses) {
   }
   EXPECT_GT(hashes.size(), 1u);
   EXPECT_LE(hashes.size(), 12u);
+}
+
+TEST(SchedulerTest, NondeterministicInjectedGraphHasMultipleHashClasses) {
+  const Graph graph = dettrace::build_wide_fanout();
+  const std::vector<dettrace::InjectionSpec> injections{
+      {"l3_sum_0", dettrace::InjectionKind::FloatReorderReduction, 1.0, 42}};
+  std::set<uint64_t> hashes;
+  for (uint64_t run = 0; run < 10; ++run) {
+    hashes.insert(
+        run_once(graph, Mode::Nondeterministic, 8, 42, run, injections).final_output_hash);
+  }
+  EXPECT_GT(hashes.size(), 1u);
 }
 
 TEST(SchedulerTest, NondeterministicSeqIsACompletionPermutation) {
