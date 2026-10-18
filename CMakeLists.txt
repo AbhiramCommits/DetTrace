@@ -52,12 +52,9 @@ target_link_libraries(dettrace_run PRIVATE dettrace)
 add_executable(dettrace_diff tools/dettrace_diff.cpp)
 target_link_libraries(dettrace_diff PRIVATE dettrace)
 
-add_executable(dettrace_eval tools/dettrace_eval.cpp)
-target_link_libraries(dettrace_eval PRIVATE dettrace)
-
 if(DETTRACE_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()
 
-install(TARGETS dettrace_run dettrace_diff dettrace_eval RUNTIME DESTINATION bin)
+install(TARGETS dettrace_run dettrace_diff RUNTIME DESTINATION bin)

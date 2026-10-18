@@ -1,0 +1,76 @@
+DetTrace ThreadSanitizer evidence
+=================================
+
+Build: cmake -S . -B build-tsan -DDETTRACE_TSAN=ON
+Compiler: Apple clang 21.0.0 (arm64 macOS), TSan runtime from the toolchain
+
+1) Clean deterministic graph (expected: no TSan report)
+   command: TSAN_OPTIONS=halt_on_error=0 ./build-tsan/dettrace_run \
+            --graph wide_fanout --mode det --threads 4 --runs 1 --seed 100 \
+            --out-dir traces/tsan_clean
+   exit status: 0
+   stderr: <empty>
+   stdout:
+     graph=wide_fanout mode=det threads=4 runs=1 seed=100 nodes=40 edges=54
+     run 0 final_hash=d1c95b4297f692d8 wall_ms=325.044 records=40 trace=traces/tsan_clean/wide_fanout_det_100_run000.dtt
+     summary graph=wide_fanout mode=det threads=4 runs=1 distinct_hashes=1
+
+2) Race-injected graph (expected: TSan reports the data race)
+   command: TSAN_OPTIONS=halt_on_error=0 ./build-tsan/dettrace_run \
+            --graph wide_fanout --mode det --threads 4 --runs 1 --seed 100 \
+            --inject l4_0=race:1.0 --out-dir traces/tsan_race
+   exit status: 134 (TSan aborts after reporting)
+   trimmed stderr:
+     ==================
+     WARNING: ThreadSanitizer: data race (pid=34207)
+       Read of size 8 at 0x00016f97ed38 by thread T5:
+         #0 dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0::operator()() const inject.cpp:63 (dettrace_run:arm64+0x10002bcfc)
+         #1 std::__1::__invoke_result_impl<void, dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0>::type std::__1::__invoke[abi:nqe220106]<dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0>(dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0&&) invoke.h:90 (dettrace_run:arm64+0x10002bcfc)
+         #2 void std::__1::__thread_execute[abi:nqe220106]<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0, 0ul>(std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0>&, std::__1::__integer_sequence<unsigned long, 0ul>) thread.h:161 (dettrace_run:arm64+0x10002bcfc)
+         #3 void* std::__1::__thread_proxy[abi:nqe220106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0>>(void*) thread.h:169 (dettrace_run:arm64+0x10002bcfc)
+     
+       Previous write of size 8 at 0x00016f97ed38 by thread T1:
+         #0 dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long) inject.cpp:67 (dettrace_run:arm64+0x10002afec)
+         #1 dettrace::Injector::after_node(dettrace::Injector::Decision const&, dettrace::NodeOutput*, unsigned int) const inject.cpp:242 (dettrace_run:arm64+0x10002afec)
+         #2 dettrace::(anonymous namespace)::RunState::worker(unsigned int, dettrace::Rng) scheduler.cpp:177 (dettrace_run:arm64+0x10000e750)
+         #3 dettrace::Scheduler::run()::$_0::operator()() const scheduler.cpp:258 (dettrace_run:arm64+0x10000e750)
+         #4 std::__1::__invoke_result_impl<void, dettrace::Scheduler::run()::$_0>::type std::__1::__invoke[abi:nqe220106]<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&) invoke.h:90 (dettrace_run:arm64+0x10000e750)
+         #5 void std::__1::__thread_execute[abi:nqe220106]<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0, 0ul>(std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0>&, std::__1::__integer_sequence<unsigned long, 0ul>) thread.h:161 (dettrace_run:arm64+0x10000e750)
+         #6 void* std::__1::__thread_proxy[abi:nqe220106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0>>(void*) thread.h:169 (dettrace_run:arm64+0x10000e750)
+     
+       Location is stack of thread T1.
+     
+       Thread T5 (tid=7802069, running) created by thread T1 at:
+         #0 pthread_create <null> (libclang_rt.tsan_osx_dynamic.dylib:arm64e+0x33bac)
+         #1 std::__1::__libcpp_thread_create[abi:nqe220106](_opaque_pthread_t**, void* (*)(void*), void*) pthread.h:182 (dettrace_run:arm64+0x10002afd0)
+         #2 std::__1::thread::thread[abi:nqe220106]<dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0, 0>(dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0&&) thread.h:221 (dettrace_run:arm64+0x10002afd0)
+         #3 std::__1::thread::thread[abi:nqe220106]<dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0, 0>(dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0&&) thread.h:212 (dettrace_run:arm64+0x10002afd0)
+         #4 dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long) inject.cpp:61 (dettrace_run:arm64+0x10002afd0)
+         #5 dettrace::Injector::after_node(dettrace::Injector::Decision const&, dettrace::NodeOutput*, unsigned int) const inject.cpp:242 (dettrace_run:arm64+0x10002afd0)
+         #6 dettrace::(anonymous namespace)::RunState::worker(unsigned int, dettrace::Rng) scheduler.cpp:177 (dettrace_run:arm64+0x10000e750)
+         #7 dettrace::Scheduler::run()::$_0::operator()() const scheduler.cpp:258 (dettrace_run:arm64+0x10000e750)
+         #8 std::__1::__invoke_result_impl<void, dettrace::Scheduler::run()::$_0>::type std::__1::__invoke[abi:nqe220106]<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&) invoke.h:90 (dettrace_run:arm64+0x10000e750)
+         #9 void std::__1::__thread_execute[abi:nqe220106]<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0, 0ul>(std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0>&, std::__1::__integer_sequence<unsigned long, 0ul>) thread.h:161 (dettrace_run:arm64+0x10000e750)
+         #10 void* std::__1::__thread_proxy[abi:nqe220106]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, dettrace::Scheduler::run()::$_0>>(void*) thread.h:169 (dettrace_run:arm64+0x10000e750)
+     
+       Thread T1 (tid=7802063, running) created by main thread at:
+         #0 pthread_create <null> (libclang_rt.tsan_osx_dynamic.dylib:arm64e+0x33bac)
+         #1 std::__1::__libcpp_thread_create[abi:nqe220106](_opaque_pthread_t**, void* (*)(void*), void*) pthread.h:182 (dettrace_run:arm64+0x10000dd28)
+         #2 std::__1::thread::thread[abi:nqe220106]<dettrace::Scheduler::run()::$_0, 0>(dettrace::Scheduler::run()::$_0&&) thread.h:221 (dettrace_run:arm64+0x10000dd28)
+         #3 std::__1::thread::thread[abi:nqe220106]<dettrace::Scheduler::run()::$_0, 0>(dettrace::Scheduler::run()::$_0&&) thread.h:212 (dettrace_run:arm64+0x10000dd28)
+         #4 void std::__1::allocator<std::__1::thread>::construct[abi:nqe220106]<std::__1::thread, dettrace::Scheduler::run()::$_0>(std::__1::thread*, dettrace::Scheduler::run()::$_0&&) allocator.h:141 (dettrace_run:arm64+0x10000dd28)
+         #5 void std::__1::allocator_traits<std::__1::allocator<std::__1::thread>>::construct[abi:nqe220106]<std::__1::thread, dettrace::Scheduler::run()::$_0, 0>(std::__1::allocator<std::__1::thread>&, std::__1::thread*, dettrace::Scheduler::run()::$_0&&) allocator_traits.h:296 (dettrace_run:arm64+0x10000dd28)
+         #6 void std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::__emplace_back_assume_capacity[abi:nqe220106]<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&) vector.h:483 (dettrace_run:arm64+0x10000bb3c)
+         #7 std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&)::'lambda'()::operator()() const vector.h:1146 (dettrace_run:arm64+0x10000bb3c)
+         #8 void std::__1::__if_likely_else[abi:nqe220106]<std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&)::'lambda'(), std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&)::'lambda0'()>(bool, std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&)::'lambda'(), std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&)::'lambda0'()) vector.h:1127 (dettrace_run:arm64+0x10000bb3c)
+         #9 std::__1::thread& std::__1::vector<std::__1::thread, std::__1::allocator<std::__1::thread>>::emplace_back<dettrace::Scheduler::run()::$_0>(dettrace::Scheduler::run()::$_0&&) vector.h:1143 (dettrace_run:arm64+0x10000bb3c)
+         #10 dettrace::Scheduler::run() scheduler.cpp:258 (dettrace_run:arm64+0x10000bb3c)
+         #11 main dettrace_run.cpp:151 (dettrace_run:arm64+0x100001eb8)
+     
+     SUMMARY: ThreadSanitizer: data race inject.cpp:63 in dettrace::(anonymous namespace)::inject_race(dettrace::NodeOutput*, unsigned long long)::$_0::operator()() const
+     ThreadSanitizer: reported 2 warnings
+
+The race is a non-atomic read-modify-write on the shared accumulator in
+inject_race() (src/inject.cpp): thread T5 reads/writes while worker T1
+writes the same stack slot. This is the fault the RaceOnSharedAccumulator
+injection is designed to plant, and the clean run above is TSan-clean.

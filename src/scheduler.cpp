@@ -61,6 +61,7 @@ struct RunState {
   uint32_t completed = 0;
   bool stop = false;
   std::exception_ptr first_error;
+  Injector injector;
 
   Clock::time_point t0;
 
@@ -73,7 +74,8 @@ struct RunState {
         input_hash(count, 0),
         output_hash(count, 0),
         outputs(count),
-        records(count) {
+        records(count),
+        injector(graph_in, config_in.injections, config_in.seed, config_in.run_id) {
     for (size_t i = 0; i < count; ++i) {
       indegree[i] = static_cast<uint32_t>(graph.nodes()[i].deps.size());
       records[i].node_id = static_cast<uint32_t>(i);
@@ -165,10 +167,14 @@ struct RunState {
         in_hash = compute_input_hash(id);
       }
 
+      const Injector::Decision injection = injector.decision(id);
+      injector.before_node(injection, &inputs, id);
+
       const auto start = Clock::now();
       NodeOutput output;
       try {
         output = graph.nodes()[id].fn(inputs);
+        injector.after_node(injection, &output, id);
       } catch (...) {
         std::lock_guard<std::mutex> lock(mutex);
         if (!first_error)
@@ -203,7 +209,7 @@ struct RunState {
         record.start_ns = now_ns(start);
         record.end_ns = now_ns(end);
         record.seq = seq;
-        record.pad = graph.nodes()[id].shared_state ? 1u : 0u;
+        record.pad = (graph.nodes()[id].shared_state || injector.shared_state(id)) ? 1u : 0u;
 
         ++completed;
         for (uint32_t child : graph.nodes()[id].dependents) {
