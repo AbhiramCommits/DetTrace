@@ -22,6 +22,8 @@ add_executable(dettrace_tests
   test_graph.cpp
   test_ops.cpp
   test_scheduler.cpp
+  test_diverge.cpp
+  test_cause_class.cpp
 )
 target_link_libraries(dettrace_tests PRIVATE dettrace ${DETTRACE_GTEST_LIBS})
 
