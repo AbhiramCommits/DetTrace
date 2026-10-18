@@ -21,4 +21,7 @@ uint64_t hash_string(const std::string& value);
 uint64_t hash_u64(uint64_t value);
 uint64_t hash_combine(uint64_t seed, uint64_t value);
 
+// Stateless mixing function used to derive per-node RNG seeds.
+uint64_t splitmix64(uint64_t value);
+
 }  // namespace dettrace

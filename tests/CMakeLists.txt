@@ -19,6 +19,9 @@ endif()
 
 add_executable(dettrace_tests
   test_trace_format.cpp
+  test_graph.cpp
+  test_ops.cpp
+  test_scheduler.cpp
 )
 target_link_libraries(dettrace_tests PRIVATE dettrace ${DETTRACE_GTEST_LIBS})
 

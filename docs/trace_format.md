@@ -54,7 +54,7 @@ exactly.
 | 24 | `uint64` | `start_ns` | start timestamp, nanoseconds since run start |
 | 32 | `uint64` | `end_ns` | end timestamp, nanoseconds since run start |
 | 40 | `uint32` | `seq` | completion order; deterministic mode uses canonical topo order |
-| 44 | `uint32` | `pad` | zero |
+| 44 | `uint32` | `pad` | flags: bit 0 = node declared shared-state, other bits zero |
 
 `input_hash` for a source node is a hash of the node name and the run seed, so
 two runs with the same seed have identical source input hashes. The record
