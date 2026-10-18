@@ -1,0 +1,26 @@
+# Build trees
+build/
+build-*/
+cmake-build-*/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Generated traces (results/ and docs/ are committed)
+traces/
+*.dtt
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+compile_commands.json
+
+# Sanitizer logs
+*.tsan
+tsan.*.log
