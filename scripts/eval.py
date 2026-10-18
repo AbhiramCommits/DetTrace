@@ -144,6 +144,15 @@ def graph_stats(traces: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def main() -> int:
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print(
+            "Usage: scripts/eval.py [-h]\n\n"
+            "Runs the clean/injected experiment matrix and writes\n"
+            "results/eval.json and results/eval.md. Build the project first.\n\n"
+            "Environment:\n"
+            "  DETTRACE_BUILD  build directory containing dettrace_run/dettrace_diff"
+        )
+        return 0
     if not RUN.exists() or not DIFF.exists():
         raise SystemExit(f"build tools not found under {BUILD}; build the project first")
     TRACE_ROOT.mkdir(parents=True, exist_ok=True)
