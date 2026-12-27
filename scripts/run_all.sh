@@ -48,13 +48,13 @@ echo "==> generate traces"
 rm -rf "$TRACE_ROOT"
 mkdir -p "$TRACE_ROOT" "$RESULTS"
 "$BUILD_DIR/dettrace_run" --graph wide_fanout --mode det --threads 4 --runs 10 --seed 1 \
-  --out-dir "$TRACE_ROOT/wide_det" | tee "$RESULTS/wide_det_run.txt"
+  --out-dir "$TRACE_ROOT/wide_det" | sed "s#$ROOT/##" | tee "$RESULTS/wide_det_run.txt"
 "$BUILD_DIR/dettrace_run" --graph wide_fanout --mode nondet --threads 8 --runs 10 --seed 1 \
-  --out-dir "$TRACE_ROOT/wide_nondet" | tee "$RESULTS/wide_nondet_run.txt"
+  --out-dir "$TRACE_ROOT/wide_nondet" | sed "s#$ROOT/##" | tee "$RESULTS/wide_nondet_run.txt"
 "$BUILD_DIR/dettrace_run" --graph deep_chain --mode det --threads 4 --runs 10 --seed 1 \
-  --out-dir "$TRACE_ROOT/deep_det" | tee "$RESULTS/deep_det_run.txt"
+  --out-dir "$TRACE_ROOT/deep_det" | sed "s#$ROOT/##" | tee "$RESULTS/deep_det_run.txt"
 "$BUILD_DIR/dettrace_run" --graph deep_chain --mode nondet --threads 8 --runs 10 --seed 1 \
-  --out-dir "$TRACE_ROOT/deep_nondet" | tee "$RESULTS/deep_nondet_run.txt"
+  --out-dir "$TRACE_ROOT/deep_nondet" | sed "s#$ROOT/##" | tee "$RESULTS/deep_nondet_run.txt"
 
 echo "==> divergence reports"
 "$BUILD_DIR/dettrace_diff" "$TRACE_ROOT"/wide_det/*.dtt \
